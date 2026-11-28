@@ -1,0 +1,17 @@
+### Register
+POST http://localhost:8081/api/auth/register
+Content-Type: application/json
+
+{ "name": "Rakesh", "email": "rakesh@test.com", "password": "password123" }
+
+### Login
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{ "email": "rakesh@test.com", "password": "password123" }
+
+### Refresh (paste the refreshToken from login)
+POST http://localhost:8081/api/auth/refresh
+Content-Type: application/json
+
+{ "refreshToken":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyYWtlc2hAdGVzdC5jb20iLCJ1c2VySWQiOjEsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzk1NDY4MzQzLCJleHAiOjE3OTU0NjkyNDN9.p2pE6GnWBSHqDA6VgQH0PNcoMqquTSLgXv671Gk4aAg" }
