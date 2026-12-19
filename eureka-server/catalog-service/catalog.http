@@ -1,0 +1,38 @@
+### 1. Login as admin and copy the accessToken
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "rakesh@test.com", "password": "password123" }
+
+### 2. Create a movie
+POST http://localhost:8080/api/catalog/admin/movies
+Authorization: Bearer ADMIN_TOKEN
+Content-Type: application/json
+
+{ "title": "Test Movie", "description": "Demo", "language": "Kannada",
+  "genre": "Drama", "durationMinutes": 140, "releaseDate": "2026-12-01" }
+
+### 3. Create a venue
+POST http://localhost:8080/api/catalog/admin/venues
+Authorization: Bearer ADMIN_TOKEN
+Content-Type: application/json
+
+{ "name": "PVR Orion", "city": "Bengaluru", "address": "Rajajinagar" }
+
+### 4. Create a screen (10 rows x 12 seats = 120 seats)
+POST http://localhost:8080/api/catalog/admin/screens
+Authorization: Bearer ADMIN_TOKEN
+Content-Type: application/json
+
+{ "venueId": 1, "name": "Screen 1", "rowCount": 10, "seatsPerRow": 12 }
+
+### 5. Create a show (use a future date)
+POST http://localhost:8080/api/catalog/admin/shows
+Authorization: Bearer ADMIN_TOKEN
+Content-Type: application/json
+
+{ "movieId": 1, "screenId": 1, "startTime": "2026-12-20T18:30:00", "price": 250.00 }
+
+### 6. Browse shows (any logged-in user)
+GET http://localhost:8080/api/catalog/shows?movieId=1&city=Bengaluru
+Authorization: Bearer ADMIN_TOKEN

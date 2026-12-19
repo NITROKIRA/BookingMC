@@ -1,0 +1,26 @@
+### Generate seats for a show (rows A-J, 12 seats per row)
+POST http://localhost:8083/api/seats/shows/1/generate
+Content-Type: application/json
+
+{ "rowCount": 10, "seatsPerRow": 12, "price": 450.00 }
+
+### Get seats for a show
+GET http://localhost:8083/api/seats/shows/1
+
+### Lock seats
+POST http://localhost:8083/api/seats/lock
+Content-Type: application/json
+
+{ "showId": 1, "seatNumbers": ["A1", "A2"], "userId": "user-1" }
+
+### Confirm seats
+POST http://localhost:8083/api/seats/confirm
+Content-Type: application/json
+
+{ "showId": 1, "seatNumbers": ["A1", "A2"], "bookingId": "booking-1", "userId": "user-1" }
+
+### Release seats
+POST http://localhost:8083/api/seats/release
+Content-Type: application/json
+
+{ "showId": 1, "seatNumbers": ["A1", "A2"], "userId": "user-1" }

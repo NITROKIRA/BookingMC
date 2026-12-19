@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: seat-service
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+server:
+  port: 8083
+
+app:
+  seat:
+    lock-ttl-seconds: 600
+    expiry-check-ms: 60000

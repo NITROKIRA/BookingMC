@@ -1,0 +1,25 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_db
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    validate-migration-naming: true
+
+app:
+  payment:
+    simulate-failure: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

@@ -1,0 +1,13 @@
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+app:
+  jwt:
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+  seat:
+    lock-ttl-seconds: 600
+  booking:
+    lock-ttl-seconds: 600

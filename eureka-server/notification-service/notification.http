@@ -1,0 +1,16 @@
+###
+POST http://localhost:8086/api/notifications
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "bookingId": 1,
+  "type": "BOOKING_CONFIRMED",
+  "message": "Your booking has been confirmed."
+}
+
+###
+GET http://localhost:8086/api/notifications/1
+
+###
+GET http://localhost:8086/api/notifications/user/1

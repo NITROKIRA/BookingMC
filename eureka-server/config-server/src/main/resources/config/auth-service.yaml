@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: auth-service
+
+server:
+  port: 8081
+
+app:
+  jwt:
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000

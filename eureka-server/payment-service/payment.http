@@ -1,0 +1,27 @@
+###
+POST http://localhost:8085/api/payments/charge
+Content-Type: application/json
+
+{
+  "bookingId": 1,
+  "userId": 1,
+  "amount": 250.00,
+  "simulateFailure": false
+}
+
+###
+POST http://localhost:8085/api/payments/charge
+Content-Type: application/json
+
+{
+  "bookingId": 2,
+  "userId": 1,
+  "amount": 100.00,
+  "simulateFailure": true
+}
+
+###
+GET http://localhost:8085/api/payments/booking/1
+
+###
+GET http://localhost:8085/api/payments/1

@@ -1,0 +1,20 @@
+### Create booking
+POST http://localhost:8084/api/bookings
+Content-Type: application/json
+X-User-Id: 1
+
+{
+  "showId": 1,
+  "seatNumbers": ["A1", "A2"]
+}
+
+### Get booking by id
+GET http://localhost:8084/api/bookings/1
+
+### Get my bookings
+GET http://localhost:8084/api/bookings/my
+X-User-Id: 1
+
+### Cancel booking
+POST http://localhost:8084/api/bookings/1/cancel
+X-User-Id: 1
